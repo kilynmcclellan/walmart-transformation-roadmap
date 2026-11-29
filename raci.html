@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart U.S. Omnichannel Transformation | Governance RACI</title>
+<style>
+  :root { --navy:#1F3864; --tint:#D9E1F2; --ink:#1f2328; --muted:#5b6470; --line:#d0d7de; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); line-height:1.45; }
+  header.site { background:var(--navy); color:#fff; padding:18px 32px; }
+  header.site h1 { margin:0; font-size:24px; }
+  nav a { color:#fff; margin-right:18px; text-decoration:none; font-weight:bold; }
+  main { max-width:1200px; margin:0 auto; padding:24px 32px 48px; }
+  h2 { color:var(--navy); border-bottom:2px solid var(--tint); padding-bottom:4px; margin-top:32px; }
+  .legend { font-size:13px; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
+  th { background:var(--navy); color:#fff; }
+  td.decision { font-weight:bold; width:24%; }
+  td.type { font-size:12px; color:var(--muted); }
+  td.a { background:var(--tint); font-weight:bold; }
+  .why { font-size:13px; color:#333; }
+  #ph-banner { position:sticky; top:0; z-index:9; background:#fff4ce; border-bottom:1px solid #e3c86b; padding:8px 32px; font-size:14px; }
+  #checks { margin-top:32px; border:1px dashed var(--line); border-radius:8px; padding:12px 16px; font-size:14px; }
+  #checks li.ok::marker { content:"\2713  "; color:#1a7f37; }
+  #checks li.no::marker { content:"\2717  "; color:#cf222e; }
+  @media print { #ph-banner, #checks { display:none; } }
+</style>
+</head>
+<body>
+<div id="ph-banner"></div>
+<header class="site">
+  <h1>Walmart U.S. | Omnichannel Transformation</h1>
+  <nav><a href="index.html">About Us</a><a href="roadmap.html">Roadmap</a><a href="raci.html">RACI</a><a href="dashboard.html">QBR Dashboard</a></nav>
+</header>
+
+<main>
+  <!-- OWNER: Member B (Governance Designer). Edit only the EDIT HERE block below. -->
+  <h2>Governance RACI</h2>
+  <p class="legend"><strong>R</strong> does the work. <strong>A</strong> owns the outcome (exactly one). <strong>C</strong> gives input before the decision. <strong>I</strong> is told after and has no input rights.</p>
+  <table id="raci"><thead><tr><th>Decision</th><th>Type</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th><th>Roadmap decision point</th></tr></thead><tbody></tbody></table>
+
+  <h2>Why each Accountable carries the decision</h2>
+  <table id="why"><thead><tr><th>Decision</th><th>Accountable</th><th>Rationale</th></tr></thead><tbody></tbody></table>
+
+  <div id="checks"><strong>Rubric checks (hidden when printed)</strong><ul id="check-list"></ul></div>
+</main>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+// A governance decision recurs, escalates and can conflict. "Deploy the CRM" is a task, not a decision.
+// type: "Budget allocation" | "Architecture standards" | "Data governance" | "Initiative prioritization" |
+//       "Vendor and partnership" | "Case-specific"
+// A: exactly ONE realistic role title from the company's structure. R, C, I: lists (R may have several).
+// roadmapPoint: the locked initiative name(s) where this decision comes up.
+// quarter: true if it belongs in the dashboard's "Decisions Required This Quarter" (1 to 3 total).
+const DECISIONS = [
+  {"decision": "Allocate transformation funding between competing initiatives.", "type": "Budget allocation", "R": ["Finance & Strategy Teams"], "A": "Walmart U.S. CEO", "C": ["CFO", "Walmart U.S. Supply Chain Executive", "Global CTO"], "I": ["Initiative Leaders"], "roadmapPoint": "Express Delivery; Automated Supply Chain at Scale; Walmart Connect and VIZIO", "why": "The Walmart U.S. CEO is accountable for allocating transformation funding because these investments directly impact the segment's financial performance and strategic objectives. This role has the authority to balance competing priorities across delivery, automation, and retail media initiatives.", "quarter": false},
+  {"decision": "Approve shared technology architecture and integration standards.", "type": "Architecture standards", "R": ["Enterprise Technology & Architecture Teams"], "A": "Global CTO", "C": ["Walmart U.S. Supply Chain Executive", "Cybersecurity & Data Teams"], "I": ["Walmart U.S. CEO", "Technology Teams"], "roadmapPoint": "Automation Test Sites; Next-Generation Fulfillment Centers", "why": "The Global CTO is accountable for technology architecture decisions because this role oversees the integration and consistency of Walmart's enterprise systems. Centralized oversight helps ensure new technologies are compatible, secure, and scalable across the organization.", "quarter": false},
+  {"decision": "Establish customer, membership, inventory, and advertising data controls.", "type": "Data governance", "R": ["Data Governance & Security Teams"], "A": "Global CTO", "C": ["Legal", "Privacy", "Marketing & Supply Chain Leaders"], "I": ["Business Unit Leaders"], "roadmapPoint": "Walmart+ Membership; Walmart Connect and VIZIO", "why": "The Global CTO is accountable for data governance because customer, inventory, and operational data must remain accurate, secure, and accessible across connected platforms. This role is positioned to establish consistent data standards that support both operational efficiency and digital innovation.", "quarter": false},
+  {"decision": "Resolve competing priorities when resources are constrained.", "type": "Initiative prioritization", "R": ["Strategy & Transformation Teams"], "A": "Walmart U.S. CEO", "C": ["CFO", "Global CTO", "Walmart U.S. Supply Chain Executive"], "I": ["Initiative Leaders"], "roadmapPoint": "Under-Three-Hour Store-Fulfilled Delivery; Automated Supply Chain at Scale", "why": "The Walmart U.S. CEO is accountable for initiative prioritization because competing projects require decisions that balance strategic value, available resources, and business performance. This role can resolve cross-functional conflicts and ensure investments remain aligned with Walmart U.S.'s overall transformation goals.", "quarter": false},
+  {"decision": "Approve and oversee major automation-vendor partnerships.", "type": "Vendor and partnership", "R": ["Procurement & Supply Chain Teams"], "A": "Walmart U.S. Supply Chain Executive", "C": ["Global CTO", "Legal", "Finance"], "I": ["Walmart U.S. CEO", "Facility Leaders"], "roadmapPoint": "Automation Test Sites; Automated Supply Chain at Scale", "why": "The Walmart U.S. Supply Chain Executive is accountable for major automation partnerships because vendor performance directly impacts fulfillment efficiency and operational reliability. This role can evaluate supplier capabilities, contract risks, and alignment with Walmart's long-term automation strategy.", "quarter": false},
+  {"decision": "Determine whether automation meets the requirements for wider deployment.", "type": "Case-specific", "R": ["Supply Chain Automation & Operations Teams"], "A": "Walmart U.S. Supply Chain Executive", "C": ["Global CTO", "Finance", "Facility Leaders"], "I": ["Walmart U.S. CEO", "Affected Employees"], "roadmapPoint": "Next-Generation Fulfillment Centers; Automated Supply Chain at Scale", "why": "The Walmart U.S. Supply Chain Executive is accountable for approving automation expansion because this role oversees operational performance across distribution and fulfillment facilities. Decisions to scale should consider pilot results, implementation costs, and facility readiness before committing additional resources.", "quarter": true},
+  {"decision": "Approve workforce training and readiness criteria before expansion.", "type": "Case-specific", "R": ["Supply Chain Operations & Training Teams"], "A": "Walmart U.S. Supply Chain Executive", "C": ["People/HR Leadership", "Global CTO", "Facility Leaders"], "I": ["Walmart U.S. CEO", "Affected Employees"], "roadmapPoint": "Automated Supply Chain at Scale", "why": "The Walmart U.S. Supply Chain Executive is accountable for workforce readiness because successful automation depends on employees being prepared to operate and support new technologies. This role should coordinate with HR and facility leadership to ensure training and staffing requirements are met before expansion.", "quarter": true}
+];
+/* =================== END EDIT HERE =================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const list = a => (Array.isArray(a) ? a : [a]).map(esc).join('<br>');
+document.querySelector('#raci tbody').innerHTML = DECISIONS.map(d =>
+  '<tr><td class="decision">' + esc(d.decision) + '</td><td class="type">' + esc(d.type) + '</td><td>' + list(d.R) + '</td><td class="a">' + list(d.A) +
+  '</td><td>' + list(d.C) + '</td><td>' + list(d.I) + '</td><td>' + esc(d.roadmapPoint) + '</td></tr>').join('');
+document.querySelector('#why tbody').innerHTML = DECISIONS.map(d =>
+  '<tr><td class="decision">' + esc(d.decision) + '</td><td>' + list(d.A) + '</td><td class="why">' + esc(d.why) + '</td></tr>').join('');
+
+// placeholder text counts as empty
+const filled = v => [].concat(v).every(x => String(x).trim() && !/\[[^\]]+\]/.test(String(x)));
+const REQUIRED = ['Budget allocation', 'Architecture standards', 'Data governance', 'Initiative prioritization', 'Vendor and partnership'];
+const GENERIC = /^(senior leader|stakeholder|leadership|management|executive|leader|business owner|business|it)s?$/i;
+const roles = DECISIONS.flatMap(d => [].concat(d.R, d.A, d.C, d.I));
+const sentences = s => (s.match(/[.!?](\s|$)/g) || []).length;
+const q = DECISIONS.filter(d => d.quarter).length;
+const checks = [
+  ['5 to 7 decisions, all written', DECISIONS.length >= 5 && DECISIONS.length <= 7 && DECISIONS.every(d => filled(d.decision))],
+  ['All five required decision types covered', REQUIRED.every(t => DECISIONS.some(d => d.type === t))],
+  ['At least one case-specific decision', DECISIONS.some(d => d.type === 'Case-specific')],
+  ['Exactly one Accountable per decision', DECISIONS.every(d => typeof d.A === 'string' && filled(d.A) && !/[,;\/&]| and /.test(d.A))],
+  ['Every decision has at least one Responsible', DECISIONS.every(d => [].concat(d.R).length && filled(d.R))],
+  ['No generic role titles', filled(roles) && roles.every(r => !GENERIC.test(String(r).trim()))],
+  ['Every Accountable has a 2 to 3 sentence rationale', DECISIONS.every(d => sentences(d.why) >= 2 && sentences(d.why) <= 3)],
+  ['Every decision maps to a roadmap decision point', DECISIONS.every(d => filled(d.roadmapPoint))],
+  ['1 to 3 decisions flagged for the dashboard', q >= 1 && q <= 3],
+];
+document.getElementById('check-list').innerHTML = checks.map(([t, ok]) => '<li class="' + (ok ? 'ok' : 'no') + '">' + t + '</li>').join('');
+
+const clone = document.body.cloneNode(true);
+clone.querySelectorAll('#ph-banner,#checks,script,style').forEach(n => n.remove());
+const hits = clone.textContent.match(/\[[^\]\n]{2,}\]/g) || [];
+const b = document.getElementById('ph-banner');
+if (hits.length) b.textContent = hits.length + ' placeholder(s) left on this page. This banner disappears at zero.'; else b.remove();
+</script>
+</body>
+</html>
