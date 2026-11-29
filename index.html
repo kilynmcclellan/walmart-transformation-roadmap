@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart U.S. | Omnichannel Transformation | About Us</title>
+<style>
+  :root { --navy:#1F3864; --tint:#D9E1F2; --ink:#1f2328; --muted:#5b6470; --line:#d0d7de; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); line-height:1.5; }
+  header.site { background:var(--navy); color:#fff; padding:18px 32px; }
+  header.site h1 { margin:0; font-size:24px; }
+  nav a { color:#fff; margin-right:18px; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  main { max-width:1000px; margin:0 auto; padding:24px 32px 48px; }
+  h2 { color:var(--navy); border-bottom:2px solid var(--tint); padding-bottom:4px; margin-top:32px; }
+  .team { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .card img, .card .avatar { width:96px; height:96px; border-radius:50%; object-fit:cover; display:block; margin-bottom:10px; }
+  .avatar { background:var(--tint); color:var(--navy); font-weight:bold; font-size:32px; display:flex !important; align-items:center; justify-content:center; }
+  .role { color:var(--muted); font-size:14px; margin:0 0 6px; }
+  .benefits li { margin-bottom:8px; }
+  .pages { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .pages a { display:block; border:1px solid var(--line); border-radius:8px; padding:16px; text-decoration:none; color:var(--ink); }
+  .pages a strong { color:var(--navy); display:block; margin-bottom:4px; }
+  .count { font-size:13px; color:var(--muted); }
+  #ph-banner { position:sticky; top:0; z-index:9; background:#fff4ce; border-bottom:1px solid #e3c86b; padding:8px 32px; font-size:14px; }
+  #checks { margin-top:32px; border:1px dashed var(--line); border-radius:8px; padding:12px 16px; font-size:14px; }
+  #checks li.ok::marker { content:"\2713  "; color:#1a7f37; }
+  #checks li.no::marker { content:"\2717  "; color:#cf222e; }
+  @media print { #ph-banner, #checks { display:none; } }
+</style>
+</head>
+<body>
+<div id="ph-banner"></div>
+
+<header class="site">
+  <h1>Walmart U.S. | Omnichannel Transformation</h1>
+  <nav><a href="index.html">About Us</a><a href="roadmap.html">Roadmap</a><a href="raci.html">RACI</a><a href="dashboard.html">QBR Dashboard</a></nav>
+</header>
+
+<main>
+  <!-- OWNER: Member D (Site Editor). Order of the four parts is set by 6.45. -->
+
+  <h2>1. The team</h2>
+  <!-- Photo optional. To use one, replace the avatar div with <img src="images/name.jpg" alt="Name">
+       (JPG or PNG under about 500 KB). Bios: 2 to 3 sentences, professional, no phone numbers,
+       addresses, or confidential employer details. -->
+  <div class="team">
+    <div class="card">
+      <div class="avatar">MA</div>
+      <h3>Matt Alden</h3>
+      <p class="role">Roadmap Sequencer and Site Editor</p>
+      <p>Matt is a program analyst with the Department of the Navy in Orlando, where he works on rapid acquisition of training and simulation technology. He holds an Integrated Business BSBA from UCF and is pursuing the MS in AI in Business and Digital Transformation at USF. On this project he led case selection, sequenced the roadmap, and built this site.</p>
+    </div>
+    <div class="card">
+      <div class="avatar">B</div>
+      <h3>Kilyn McClellan</h3>
+      <p class="role">Governance Designer</p>
+      <p>Kilyn designed the governance RACI: seven recurring decisions, each with exactly one Accountable owner drawn from Walmart's leadership structure. She also identified the two automation decisions that carry into the quarterly review.</p>
+    </div>
+    <div class="card">
+      <div class="avatar">C</div>
+      <h3>Daniel Horowitz</h3>
+      <p class="role">Dashboard Designer</p>
+      <p>Daniel built the FY2026 year-end QBR dashboard, tracking eight sourced metrics across Crawl, Walk and Run. He tied each metric to a published Walmart goal, baseline or roadmap milestone and flagged where results fell short.</p>
+    </div>
+  </div>
+
+  <h2>2. Target audience</h2>
+  <p>A strategy or transformation lead at a large U.S. grocery retailer who is building next year’s plan and is under pressure to match Walmart on delivery speed and retail media. They need to know which of Walmart’s moves depended on which, what it cost in organizational change, and what to watch each quarter if they follow a similar path.</p>
+
+  <h2>3. Benefits to that audience</h2>
+  <!-- 2 to 4 benefits. Each one says what the reader can decide, check, or do differently, and links to the page that delivers it. -->
+  <ul class="benefits">
+    <li>Decide what to fund first: the Roadmap shows which Walmart capabilities had to exist before fast delivery and advertising could work, so a Run initiative is never funded without its Crawl foundation (see <a href="roadmap.html">Roadmap</a>)</li>
+    <li>Settle who decides before the conflict: the RACI names one accountable owner for each recurring decision a roadmap like this creates (see <a href="raci.html">RACI</a>)</li>
+    <li>Judge progress against targets, not activity: the QBR Dashboard puts each phase’s targets next to current results on one page (see <a href="dashboard.html">QBR Dashboard</a>)</li>
+  </ul>
+
+  <h2>4. Novelty statement</h2>
+  <div id="novelty">
+    <p>A timeline of Walmart’s moves is easy to find. We sequenced them by dependency instead: every Walk and Run initiative on the <a href="roadmap.html">Roadmap</a> names the earlier capability it could not exist without, and the dependency annotations show what breaks if a foundation is skipped. We also held Walmart to its own numbers. Its 2023 investor meeting set targets of 65% of stores served by automation and 55% of fulfillment-center volume automated by fiscal 2026; the fourth-quarter fiscal 2026 call reported about 60% and 50%, and the Roadmap’s gaps section shows both. Where Walmart’s disclosures stop, such as Walmart+ member counts or whether membership data feeds Walmart Connect, the same section says so rather than filling the gap with a guess. For a grocery strategy lead, the most useful finding is the order: delivery capacity and automation proofs came first, and the advertising business that now drives Walmart’s profit growth came last.</p>
+  </div>
+  <p class="count" id="novelty-count"></p>
+
+  <h2>Our work</h2>
+  <div class="pages">
+    <a href="roadmap.html"><strong>Transformation Roadmap</strong>Crawl/Walk/Run sequence with dependency annotations</a>
+    <a href="raci.html"><strong>Governance RACI</strong>Who decides the recurring calls the roadmap creates</a>
+    <a href="dashboard.html"><strong>QBR Dashboard</strong>One page for leadership to judge whether it is on track</a>
+  </div>
+
+  <div id="checks"><strong>Page checks (hidden when printed)</strong><ul id="check-list"></ul></div>
+</main>
+
+<script>
+// Placeholder counter: any [Bracketed text] left on the page.
+function countPlaceholders() {
+  const clone = document.body.cloneNode(true);
+  clone.querySelectorAll('#ph-banner,#checks,script,style').forEach(n => n.remove());
+  const hits = clone.innerText.match(/\[[^\]\n]{2,}\]/g) || [];
+  const b = document.getElementById('ph-banner');
+  if (hits.length) b.textContent = hits.length + ' placeholder(s) left on this page. This banner disappears at zero.';
+  else b.remove();
+}
+function words(el) { return (el.innerText.trim().match(/\S+/g) || []).length; }
+const n = words(document.getElementById('novelty'));
+document.getElementById('novelty-count').textContent = 'Novelty statement: ' + n + ' words (target 100 to 200).';
+const benefits = document.querySelectorAll('.benefits li');
+const filled = el => !/\[[^\]]+\]/.test(el.innerText);
+const checks = [
+  ['Team, audience and benefits written', ['.team','.benefits'].every(q => filled(document.querySelector(q))) && filled(document.querySelectorAll('main h2 + p')[0])],
+  ['Novelty statement is 100 to 200 words', n >= 100 && n <= 200],
+  ['2 to 4 benefits', benefits.length >= 2 && benefits.length <= 4],
+  ['Every benefit links to a page', [...benefits].every(li => li.querySelector('a'))],
+  ['Links to roadmap.html, raci.html and dashboard.html are present', ['roadmap.html','raci.html','dashboard.html'].every(f => document.querySelector('main a[href="' + f + '"]'))],
+];
+document.getElementById('check-list').innerHTML = checks.map(([t, ok]) => '<li class="' + (ok ? 'ok' : 'no') + '">' + t + '</li>').join('');
+countPlaceholders();
+</script>
+</body>
+</html>
