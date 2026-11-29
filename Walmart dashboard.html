@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart U.S. Transformation | FY2026 Year-End Review</title>
+<style>
+  @page { size: letter landscape; margin: 0.3in; }
+  :root {
+    --navy:#14284b; --navy-2:#1F3864; --blue:#0b5cad; --tint:#eef3fa;
+    --ink:#18202b; --muted:#5b6675; --faint:#8a94a3; --line:#dde3ea; --line-2:#eef1f5;
+    --surface:#ffffff; --page:#f2f4f7;
+    --green:#1a7f37; --green-bg:#e3f5e8; --green-ink:#11602a;
+    --amber:#b06d00; --amber-bg:#fff3d1; --amber-ink:#7a4b00;
+    --red:#c62828; --red-bg:#fde8e8; --red-ink:#9b1c1c;
+    --crawl:#5b8fd6; --walk:#3f9e64; --run:#d98a1c;
+    --track:#e8ecf1;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+         color:var(--ink); background:var(--page); -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); }
+
+  /* ---------- site chrome ---------- */
+  nav.site { background:var(--navy); padding:0 24px; display:flex; gap:4px; }
+  nav.site a { color:#c9d5ea; text-decoration:none; font-weight:600; font-size:13.5px; padding:12px 12px 10px;
+               border-bottom:3px solid transparent; }
+  nav.site a:hover { color:#fff; }
+  nav.site a[href="dashboard.html"] { color:#fff; border-bottom-color:#ffc220; }
+
+  /* ---------- sheet ---------- */
+  .sheet { width:10.3in; margin:18px auto; background:var(--surface); padding:0.2in 0.24in 0.16in;
+           border:1px solid var(--line); border-radius:10px; box-shadow:0 1px 2px rgba(20,40,75,.05), 0 8px 28px rgba(20,40,75,.08); }
+
+  .top { display:grid; grid-template-columns:1fr 4.3in; gap:18px; align-items:stretch; }
+  .eyebrow { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); margin-bottom:3px; }
+  .top h1 { margin:0; font-size:22px; line-height:1.15; color:var(--navy); letter-spacing:-.3px; }
+  .top .sub { font-size:11.5px; color:var(--muted); margin-top:4px; }
+  .health { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-left:5px solid var(--faint);
+            border-radius:8px; padding:8px 12px; background:#fbfcfd; }
+  .health.amber { border-left-color:var(--amber); background:#fffbf0; }
+  .health.green { border-left-color:var(--green); background:#f5fbf7; }
+  .health.red   { border-left-color:var(--red);   background:#fff6f6; }
+  .health p { margin:0; font-size:11.5px; line-height:1.35; color:#334; }
+  .health .pill { font-size:12px; padding:6px 12px; letter-spacing:.04em; }
+
+  .pill { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:10px;
+          font-weight:700; letter-spacing:.05em; color:#fff; white-space:nowrap; }
+  .pill::before { content:""; width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.85); }
+  .pill.green { background:var(--green); } .pill.amber { background:var(--amber); } .pill.red { background:var(--red); } .pill.none { background:#8c959f; }
+
+  /* ---------- summary strip ---------- */
+  .kpis { display:flex; margin:12px 0 0; border:1px solid var(--line); border-radius:8px; background:#fafbfc; overflow:hidden; }
+  .kpi { flex:1; padding:6px 12px; border-right:1px solid var(--line); display:flex; align-items:baseline; gap:7px; }
+  .kpi:last-child { border-right:none; }
+  .kpi b { font-size:18px; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .kpi span { font-size:10.5px; color:var(--muted); line-height:1.2; }
+  .kpi .dot { width:8px; height:8px; border-radius:50%; display:inline-block; align-self:center; }
+
+  /* ---------- phases ---------- */
+  .phases { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:12px; }
+  .phase { position:relative; display:flex; flex-direction:column; background:#f8fafc; border:1px solid var(--line);
+           border-radius:9px; padding:0 8px 8px; }
+  .phase:not(:last-child)::after { content:"\203A"; position:absolute; right:-15px; top:13px; width:12px; text-align:center;
+           font-size:22px; line-height:1; color:#9aa6b6; font-weight:700; }
+  .phase-head { margin:0 -8px 8px; padding:8px 10px 7px; border-radius:9px 9px 0 0; border-top:4px solid var(--line);
+                background:#fff; border-bottom:1px solid var(--line); }
+  .phase.crawl .phase-head { border-top-color:var(--crawl); }
+  .phase.walk  .phase-head { border-top-color:var(--walk); }
+  .phase.run   .phase-head { border-top-color:var(--run); }
+  .phase h2 { margin:0; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; color:var(--navy); }
+  .phase h2 small { font-size:9.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-right:4px; }
+  .phase .note { font-size:10px; color:var(--muted); margin:3px 0 0; line-height:1.3; }
+  .phase-foot { margin-top:auto; padding-top:4px; font-size:9.5px; color:var(--faint); text-align:right; }
+
+  .metric { background:#fff; border:1px solid var(--line); border-radius:7px; padding:7px 9px 6px; margin-bottom:7px;
+            box-shadow:0 1px 1px rgba(20,40,75,.03); }
+  .metric.risk { border-left:3px solid var(--amber); }
+  .metric.off  { border-left:3px solid var(--red); }
+  .metric .row1 { display:flex; justify-content:space-between; gap:6px; align-items:flex-start; }
+  .metric .name { font-size:11.5px; font-weight:700; line-height:1.2; color:var(--ink); }
+  .metric .init { font-size:9.5px; color:var(--muted); line-height:1.2; margin-top:1px; }
+  .tags { display:flex; gap:3px; flex-shrink:0; }
+  .tags span { font-size:7.5px; font-weight:700; letter-spacing:.06em; line-height:13px; padding:0 5px; border-radius:3px;
+               color:var(--muted); background:var(--line-2); white-space:nowrap; }
+  .tags .change-tag { color:#5a2d91; background:#efe6fb; }
+
+  .vals { display:flex; align-items:flex-end; gap:8px; margin:6px 0 5px; }
+  .vals .cur { font-size:23px; font-weight:700; line-height:1; color:var(--navy); font-variant-numeric:tabular-nums; letter-spacing:-.5px; white-space:nowrap; }
+  .vals .tgt { font-size:10px; color:var(--muted); line-height:1.15; margin-right:auto; white-space:nowrap; }
+  .vals .tgt b { color:#3a4554; font-weight:600; font-variant-numeric:tabular-nums; }
+  .vals .tgt small { display:block; font-size:8px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); }
+  .status { font-size:8.5px; font-weight:700; letter-spacing:.05em; white-space:nowrap; padding:2px 6px; border-radius:4px; }
+  .status.on   { color:var(--green-ink); background:var(--green-bg); }
+  .status.risk { color:var(--amber-ink); background:var(--amber-bg); }
+  .status.off  { color:var(--red-ink);   background:var(--red-bg); }
+  .status.on::before { content:"\2713  "; } .status.risk::before { content:"\25B2  "; font-size:7px; } .status.off::before { content:"\2715  "; }
+
+  .bar { position:relative; height:6px; background:var(--track); border-radius:3px; margin:2px 0 0; }
+  .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
+  .bar b { position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; background:var(--ink); border-radius:1px;
+           box-shadow:0 0 0 1.5px #fff; }
+  .metric-note { font-size:9.5px; line-height:1.28; margin:6px 0 4px; color:#4a5566; }
+  .metric-source { display:flex; justify-content:space-between; font-size:8.5px; color:var(--faint); border-top:1px dashed var(--line); padding-top:3px; }
+  .metric-source a { color:var(--blue); text-decoration:none; font-weight:600; }
+  .metric-source a:hover { text-decoration:underline; }
+
+  /* ---------- bottom ---------- */
+  .bottom { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; margin-top:10px; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+  .box h3 { margin:0 0 5px; font-size:12px; color:var(--navy); text-transform:uppercase; letter-spacing:.06em; }
+  .box ol, .box ul { margin:0; padding-left:18px; }
+  .box li { font-size:10px; line-height:1.3; margin-bottom:3px; color:#334; }
+  .decide { border:1.5px solid var(--navy-2); background:linear-gradient(#f5f8fc,#fff); }
+  .decide h3::before { content:"\25C6  "; color:#ffc220; }
+  .decide li { margin-bottom:5px; }
+  .decision-meta { display:block; color:var(--muted); font-size:9px; }
+  .legend { font-size:8.5px; line-height:1.4; color:var(--muted); margin-top:7px; }
+  .legend .key { display:inline-flex; align-items:center; gap:4px; margin-right:10px; white-space:nowrap; }
+  .legend .key i { display:inline-block; width:16px; height:5px; border-radius:3px; background:var(--green); }
+  .legend .key b { display:inline-block; width:2px; height:10px; background:var(--ink); }
+
+  /* ---------- evidence + checks ---------- */
+  #source-details { width:10.3in; max-width:calc(100vw - 24px); margin:12px auto; background:#fff; border:1px solid var(--line);
+                    padding:14px 20px; font-size:12.5px; line-height:1.5; border-radius:10px; }
+  #source-details summary { font-weight:700; cursor:pointer; color:var(--navy); font-size:14px; }
+  #source-list ol { columns:2; column-gap:28px; padding-left:22px; font-size:12px; }
+  #source-list li { margin-bottom:4px; break-inside:avoid; }
+  #source-list a { text-decoration:none; } #source-list a:hover { text-decoration:underline; }
+  .notes { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px; }
+  .notes p { margin:0; background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; }
+  .notes p strong { display:block; color:var(--navy); margin-bottom:2px; }
+  #checks { width:10.3in; margin:0 auto 28px; border:1px dashed #c5ced9; background:#fff; border-radius:10px; padding:12px 20px; font-size:12.5px; }
+  #check-list { columns:2; column-gap:28px; margin:8px 0 0; padding-left:20px; }
+  #check-list li { margin-bottom:3px; break-inside:avoid; }
+  #checks li.ok::marker { content:"\2713  "; color:#1a7f37; }
+  #checks li.no::marker { content:"\2717  "; color:#cf222e; }
+  #checks li.no { color:#9b1c1c; font-weight:600; }
+  #check-list li:not(.ok):not(.no) { column-span:all; list-style:none; margin:6px 0 0 -20px; color:var(--muted); font-size:11.5px; }
+
+  @media screen and (max-width:800px) {
+    .sheet, #checks { width:auto; margin:12px; }
+    .top { grid-template-columns:1fr; }
+    .kpis { flex-wrap:wrap; } .kpi { flex:1 1 45%; border-bottom:1px solid var(--line); }
+    .phases, .bottom, .notes { grid-template-columns:1fr; }
+    .phase:not(:last-child)::after { display:none; }
+    .metric .name { font-size:14px; } .metric .init { font-size:12px; }
+    .metric-note { font-size:12px; } .metric-source { font-size:11px; }
+    #source-list ol, #check-list { columns:1; }
+    nav.site { flex-wrap:wrap; }
+  }
+  @media print {
+    body { background:#fff; }
+    #checks, nav.site, #source-details { display:none; }
+    .sheet { margin:0; border:none; width:auto; padding:0; box-shadow:none; border-radius:0; break-inside:avoid; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .kpis, .phases { margin-top:8px; }
+    .kpi { padding:4px 12px; } .kpi b { font-size:16px; }
+    .metric { margin-bottom:5px; padding:6px 8px 5px; }
+    .vals { margin:4px 0 4px; } .vals .cur { font-size:21px; }
+    .metric-note { margin:4px 0 3px; }
+    .phase-head { margin-bottom:6px; padding:6px 10px 5px; }
+    .bottom { margin-top:6px; }
+    .legend { margin-top:5px; }
+  }
+</style>
+</head>
+<body>
+<nav class="site"><a href="index.html">About Us</a><a href="roadmap.html">Roadmap</a><a href="raci.html">RACI</a><a href="dashboard.html">QBR Dashboard</a></nav>
+
+<div class="sheet">
+  <div class="top">
+    <div><div class="eyebrow">FY2026 Year-End Review</div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+    <div class="health" id="health"><span class="pill" id="health-pill"></span><p id="health-why"></p></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="phases" id="phases"></div>
+  <div class="bottom">
+    <div class="box decide"><h3>Decisions Required This Quarter</h3><ol id="decisions"></ol></div>
+    <div class="box"><h3>Design decisions</h3><ul id="design"></ul></div>
+  </div>
+  <div class="legend"><span class="key"><i></i>attainment</span><span class="key"><b></b>comparison point</span><strong>Status reflects the year-end assessment.</strong> Baselines and roadmap milestones are labeled separately from Walmart’s published goals. Each card links to its sources.</div>
+</div>
+
+<details id="source-details" open><summary>Evidence, target assumptions and limitations</summary><div id="source-list"></div>
+<div class="notes">
+<p><strong>Reporting basis</strong> The review closes at FY2026 year-end. Earlier dates identify rollout milestones or historical evidence, while Q4 and full-year results carry their own period labels.</p>
+<p><strong>Comparisons</strong> Published goals, rollout plans, and pilot sizes come from Walmart. Other cards use a previously reported result or the team roadmap milestone. The FY2026 automation results use slightly different coverage definitions from the 2023 goals.</p>
+<p><strong>Scope</strong> The ad figure is global and includes VIZIO. The U.S. Connect comparison covers Q4 and excludes VIZIO. Technician training covered store and supply-chain roles and informs readiness for new technical warehouse roles. Facility-level readiness remains a decision for the next review.</p>
+</div>
+</details>
+<div id="checks"><strong>Rubric checks (screen only, hidden when printed)</strong><ul id="check-list"></ul></div>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+const HEADER = {
+  "transformation": "Walmart U.S. | Omnichannel transformation",
+  "period": "FY ended 31 Jan 2026 · results reported 19 Feb 2026",
+  "health": "amber",
+  "healthWhy": "Delivery reached 95% of U.S. households. Reported automation coverage trailed Walmart’s FY2026 goals."
+};
+const PHASES = {
+  "crawl": {
+    "status": "green",
+    "note": "Historical foundation evidence supports scaling."
+  },
+  "walk": {
+    "status": "green",
+    "note": "Express scaled, Walmart+ fees grew, and the technician pilot met its planned cohort size."
+  },
+  "run": {
+    "status": "amber",
+    "note": "Scale is advancing; automation needs attention."
+  }
+};
+const METRICS = [
+  {
+    "phase": "crawl",
+    "name": "Spark household reach",
+    "initiative": "Spark Driver Last-Mile Platform",
+    "kind": "leading",
+    "current": 84,
+    "target": 84,
+    "unit": "%",
+    "status": "on",
+    "direction": "up",
+    "period": "Jun 2023",
+    "note": "Spark maintained its previously reported reach of 84% of U.S. households.",
+    "sources": [
+      "S1",
+      "S10"
+    ],
+    "targetType": "Aug 2022 baseline",
+    "changeHealth": false,
+    "display": null
+  },
+  {
+    "phase": "crawl",
+    "name": "Automation designs tested",
+    "initiative": "Automation Test Sites",
+    "kind": "leading",
+    "current": 2,
+    "target": 2,
+    "unit": "",
+    "status": "on",
+    "direction": "up",
+    "period": "2021–22",
+    "note": "Both roadmap pilots documented: Symbotic in Brooksville and Knapp in Pedricktown.",
+    "sources": [
+      "S2",
+      "S3",
+      "S7"
+    ],
+    "targetType": "Roadmap milestone",
+    "changeHealth": false,
+    "display": null
+  },
+  {
+    "phase": "walk",
+    "name": "Stores offering Express Delivery",
+    "initiative": "Express Delivery",
+    "kind": "leading",
+    "current": 3000,
+    "target": 2000,
+    "unit": "",
+    "status": "on",
+    "direction": "up",
+    "period": "Mar 2021",
+    "note": "Walmart announced ~2,000 stores in April 2020. It reported nearly 3,000 by March 2021.",
+    "sources": [
+      "S4",
+      "S5"
+    ],
+    "targetType": "Published rollout",
+    "changeHealth": false,
+    "display": "~3,000"
+  },
+  {
+    "phase": "walk",
+    "name": "Walmart+ fee revenue growth",
+    "initiative": "Walmart+ Membership",
+    "kind": "lagging",
+    "current": 10,
+    "target": 10,
+    "unit": "%",
+    "status": "on",
+    "direction": "up",
+    "period": "Q4 FY26",
+    "note": "Walmart+ fee income grew by double digits in both Q3 and Q4. Exact U.S. growth rates were undisclosed.",
+    "sources": [
+      "S8",
+      "S11"
+    ],
+    "targetType": "Q3 FY26 baseline",
+    "changeHealth": false,
+    "display": "≥10%",
+    "targetDisplay": "≥10%"
+  },
+  {
+    "phase": "walk",
+    "name": "Associates trained in technician pilot",
+    "initiative": "Next-Generation Fulfillment Centers",
+    "kind": "leading",
+    "current": 108,
+    "target": 100,
+    "unit": "",
+    "status": "on",
+    "direction": "up",
+    "period": "Jun 2025",
+    "note": "All 108 graduates secured technician roles. The pilot informs staffing for Automated Supply Chain at Scale.",
+    "sources": [
+      "S6",
+      "S12"
+    ],
+    "targetType": "Published pilot size",
+    "changeHealth": true,
+    "display": null
+  },
+  {
+    "phase": "run",
+    "name": "Households within 3-hour delivery reach",
+    "initiative": "Under-Three-Hour Store-Fulfilled Delivery",
+    "kind": "leading",
+    "current": 95,
+    "target": 95,
+    "unit": "%",
+    "status": "on",
+    "direction": "up",
+    "period": "Q4 FY26",
+    "note": "Walmart announced the 95% household goal in September 2025 and confirmed coverage at Q4 FY26.",
+    "sources": [
+      "S8",
+      "S13"
+    ],
+    "targetType": "Published goal",
+    "changeHealth": false,
+    "display": null
+  },
+  {
+    "phase": "run",
+    "name": "Automated e-commerce FC volume",
+    "initiative": "Automated Supply Chain at Scale",
+    "kind": "leading",
+    "current": 50,
+    "target": 55,
+    "unit": "%",
+    "status": "risk",
+    "direction": "up",
+    "period": "Q4 FY26",
+    "note": "Stores receiving automated freight ~60% vs. ~65% goal. Reporting definitions differ from the goals.",
+    "sources": [
+      "S7",
+      "S8"
+    ],
+    "targetType": "Published FY26 goal",
+    "changeHealth": false,
+    "display": "~50%"
+  },
+  {
+    "phase": "run",
+    "name": "Global advertising business",
+    "initiative": "Walmart Connect and VIZIO",
+    "kind": "lagging",
+    "current": 6.4,
+    "target": 4.4,
+    "unit": "",
+    "status": "on",
+    "direction": "up",
+    "period": "FY2026 full year",
+    "note": "+46% globally, including VIZIO. U.S. Connect grew 41% in Q4, excluding VIZIO.",
+    "sources": [
+      "S9",
+      "S14"
+    ],
+    "targetType": "FY25 baseline",
+    "changeHealth": false,
+    "display": "~$6.4B",
+    "targetDisplay": "$4.4B"
+  }
+];
+const DECISIONS = [
+  {
+    "label": "Automation Scaling",
+    "decision": "Determine whether automation meets the requirements for wider deployment.",
+    "owner": "Walmart U.S. Supply Chain Executive",
+    "by": "Next quarterly review"
+  },
+  {
+    "label": "Workforce Readiness",
+    "decision": "Approve workforce training and readiness criteria before expansion.",
+    "owner": "Walmart U.S. Supply Chain Executive",
+    "by": "Next quarterly review"
+  }
+];
+const DESIGN = [
+  "Crawl, Walk and Run columns follow the roadmap.",
+  "Bars show each result against its own goal, baseline or milestone.",
+  "Color and text flag metrics that need follow-up."
+];
+const SOURCES = [
+  [
+    "S1",
+    "Walmart, Spark Driver Platform Celebrates 5 Years of Growth, 7 Jun 2023",
+    "https://corporate.walmart.com/news/2023/06/07/the-spark-driver-platform-celebrates-5-years-of-growth"
+  ],
+  [
+    "S2",
+    "Walmart, Chain Reaction: Symbotic automation, 14 Jul 2021",
+    "https://corporate.walmart.com/news/2021/07/14/chain-reaction-were-partnering-with-symbotic-to-bring-high-tech-automation-to-our-supply-chain"
+  ],
+  [
+    "S3",
+    "Walmart, A New Era of Fulfillment, 3 Jun 2022",
+    "https://corporate.walmart.com/news/2022/06/03/a-new-era-of-fulfillment-introducing-walmarts-next-generation-fulfillment-centers"
+  ],
+  [
+    "S4",
+    "Walmart, Introduces Express Delivery, 30 Apr 2020",
+    "https://corporate.walmart.com/news/2020/04/30/walmart-introduces-express-delivery"
+  ],
+  [
+    "S5",
+    "Walmart, Drops $35 Minimum for Express Delivery, 1 Mar 2021",
+    "https://corporate.walmart.com/news/2021/03/01/walmart-drops-35-minimum-for-express-delivery"
+  ],
+  [
+    "S6",
+    "Walmart, Associate to Technician program expansion, 5 Jun 2025",
+    "https://corporate.walmart.com/news/2025/06/05/walmart-pilots-ai-interview-coach-and-accelerates-associate-to-technician-program-to-fuel-careers"
+  ],
+  [
+    "S7",
+    "Walmart, 2023 Investment Community Meeting Day 2 transcript, CFO remarks and supply chain presentation, 5 Apr 2023",
+    "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/events/2023-investment-community-meeting/walmart-2023-investment-community-meeting-day-2-transcript.pdf"
+  ],
+  [
+    "S8",
+    "Walmart, Q4 FY2026 earnings presentation, slides 11–12, 19 Feb 2026",
+    "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000032/earningspresentationfy26.htm"
+  ],
+  [
+    "S9",
+    "Walmart, Q4 FY2026 earnings release, full-year highlights and Walmart U.S. results, 19 Feb 2026",
+    "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000032/earningsreleasefy26q4.htm"
+  ],
+  [
+    "S10",
+    "Walmart, Growing the Spark Driver Platform, 17 Aug 2022",
+    "https://corporate.walmart.com/news/2022/08/17/growing-the-spark-driver-platform-now-and-in-the-future"
+  ],
+  [
+    "S11",
+    "Walmart, Q3 FY2026 earnings presentation, Walmart U.S., 20 Nov 2025",
+    "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-25-000177/0000104169-25-000177.pdf"
+  ],
+  [
+    "S12",
+    "Walmart, Associate to Technician pilot announcement, 5 Jun 2024",
+    "https://corporate.walmart.com/news/2024/06/05/the-investment-continues-walmart-launches-associate-bonuses-new-opportunities"
+  ],
+  [
+    "S13",
+    "Walmart, Goldman Sachs Communacopia conference transcript, 9 Sep 2025",
+    "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/events/2025-goldman-sachs-communacopia-and-technology-conference/goldman-sachs-communacopia-and-technology-conference-transcript.pdf"
+  ],
+  [
+    "S14",
+    "Walmart, 2025 Investment Community Meeting, 9 Apr 2025",
+    "https://corporate.walmart.com/news/2025/04/09/walmart-showcases-business-strategy-focused-on-driving-growth-and-shareholder-value"
+  ]
+];
+/* =================== END EDIT HERE =================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const WORD = { green: 'GREEN', amber: 'AMBER', red: 'RED' };
+const STAT = { on: ['on', 'ON TRACK', 'var(--green)'], risk: ['risk', 'AT RISK', 'var(--amber)'], off: ['off', 'OFF TRACK', 'var(--red)'] };
+const pill = s => '<span class="pill ' + (WORD[s] ? s : 'none') + '">' + (WORD[s] || 'SET STATUS') + '</span>';
+
+document.getElementById('title').textContent = HEADER.transformation;
+document.getElementById('sub').textContent = HEADER.period;
+const hp = document.getElementById('health-pill');
+hp.className = 'pill ' + (WORD[HEADER.health] ? HEADER.health : 'none'); hp.textContent = 'OVERALL: ' + (WORD[HEADER.health] || 'SET');
+document.getElementById('health').classList.add(HEADER.health);
+document.getElementById('health-why').textContent = HEADER.healthWhy;
+
+const num = v => typeof v === 'number' && isFinite(v);
+
+// Summary strip, computed from METRICS
+const count = f => METRICS.filter(f).length;
+document.getElementById('kpis').innerHTML = [
+  ['', METRICS.length, 'metrics tracked'],
+  ['var(--green)', count(m => m.status === 'on'), 'on track'],
+  ['var(--amber)', count(m => m.status === 'risk'), 'at risk'],
+  ['var(--red)', count(m => m.status === 'off'), 'off track'],
+  ['', count(m => m.kind === 'leading') + ' / ' + count(m => m.kind === 'lagging'), 'leading / lagging'],
+  ['', count(m => m.changeHealth), 'change-health metric' + (count(m => m.changeHealth) === 1 ? '' : 's')]
+].map(([c, v, t]) => '<div class="kpi">' + (c ? '<i class="dot" style="background:' + c + '"></i>' : '') + '<b>' + v + '</b><span>' + t + '</span></div>').join('');
+
+const sourceMap = Object.fromEntries(SOURCES.map(([id,title,url]) => [id,{title,url}]));
+const sourceLinks = ids => ids.map(id => '<a href="' + esc(sourceMap[id].url) + '" title="' + esc(sourceMap[id].title) + '" target="_blank" rel="noopener noreferrer">' + id + '</a>').join(' · ');
+function tile(m) {
+  const st = STAT[m.status] || ['', 'SET STATUS', 'var(--muted)'];
+  // Scale to the larger of current/target so overshoot is visible and the target tick sits at its true position.
+  const scale = Math.max(m.current, m.target) || 1;
+  const pct = Math.max(0, Math.min(1, m.current / scale));
+  const tpos = Math.max(0, Math.min(1, m.target / scale));
+  const fmt = v => num(v) ? v.toLocaleString('en-US') + (m.unit || '') : esc(v);
+  const comparison = m.targetDisplay || fmt(m.target);
+  return '<article class="metric ' + st[0] + '"><div class="row1"><div><div class="name">' + esc(m.name) + '</div><div class="init">' + esc(m.initiative) + '</div></div>' +
+    '<div class="tags">' + (m.changeHealth ? '<span class="change-tag">CHANGE</span>' : '') + '<span>' + ({leading:'LEADING',lagging:'LAGGING'}[m.kind]) + '</span></div></div>' +
+    '<div class="vals"><span class="cur">' + esc(m.display || fmt(m.current)) + '</span><span class="tgt">vs. <b>' + esc(comparison) + '</b><small>' + esc(m.targetType) + '</small></span><span class="status ' + st[0] + '">' + st[1] + '</span></div>' +
+    '<div class="bar" role="img" aria-label="' + esc(m.name + ': ' + (m.display || fmt(m.current)) + ' compared with ' + comparison + ' (' + m.targetType + ')') + '"><i style="width:' + (pct*100) + '%;background:' + st[2] + '"></i><b style="left:' + (tpos*100) + '%"></b></div>' +
+    '<p class="metric-note">' + esc(m.note) + '</p><div class="metric-source"><span>' + esc(m.period) + '</span><span>' + sourceLinks(m.sources) + '</span></div></article>';
+}
+const label = { crawl: ['Phase 1', 'Crawl: Foundation'], walk: ['Phase 2', 'Walk: Deployment'], run: ['Phase 3', 'Run: Scale'] };
+document.getElementById('phases').innerHTML = ['crawl', 'walk', 'run'].map(p => {
+  const ms = METRICS.filter(m => m.phase === p);
+  const on = ms.filter(m => m.status === 'on').length;
+  return '<div class="phase ' + p + '"><div class="phase-head"><h2><span><small>' + label[p][0] + '</small>' + label[p][1] + '</span>' + pill(PHASES[p].status) + '</h2><p class="note">' + esc(PHASES[p].note) + '</p></div>' +
+    ms.map(tile).join('') + '<div class="phase-foot">' + on + ' of ' + ms.length + ' on track</div></div>';
+}).join('');
+document.getElementById('decisions').innerHTML = DECISIONS.map(d =>
+  '<li><strong>' + esc(d.label) + '.</strong> ' + esc(d.decision) +
+  '<span class="decision-meta">' + esc(d.owner) + ' (accountable) · ' + esc(d.by) + '</span></li>').join('');
+document.getElementById('design').innerHTML = DESIGN.map(d => '<li>' + esc(d) + '</li>').join('');
+
+document.getElementById('source-list').innerHTML = '<ol>' + SOURCES.map(([id,title,url]) => '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(id + ' — ' + title) + '</a></li>').join('') + '</ol>';
+// Rubric checks (placeholder text counts as empty)
+const filled = v => [].concat(v).every(x => String(x).trim() && !/\[[^\]]+\]/.test(String(x)));
+const ph = p => METRICS.filter(m => m.phase === p).length;
+const checks = [
+  ['6 to 8 metrics', METRICS.length >= 6 && METRICS.length <= 8],
+  ['At least 3 leading indicators', METRICS.filter(m => m.kind === 'leading').length >= 3],
+  ['At least 2 lagging indicators', METRICS.filter(m => m.kind === 'lagging').length >= 2],
+  ['At least 1 organizational change health metric', METRICS.some(m => m.changeHealth)],
+  ['Every metric has a numeric goal or benchmark and a current value', METRICS.every(m => num(m.target) && num(m.current))],
+  ['Every metric has a status', METRICS.every(m => STAT[m.status])],
+  ['Every metric names an initiative', METRICS.every(m => filled(m.initiative) && filled(m.name))],
+  ['Each phase shows 2 to 3 metrics', ['crawl', 'walk', 'run'].every(p => ph(p) >= 2 && ph(p) <= 3)],
+  ['Overall health signal set with a rationale', !!WORD[HEADER.health] && filled(HEADER.healthWhy)],
+  ['1 to 3 Decisions Required, each with an owner', DECISIONS.length >= 1 && DECISIONS.length <= 3 && DECISIONS.every(d => filled(d.decision) && filled(d.owner))],
+];
+document.getElementById('check-list').innerHTML = checks.map(([t, ok]) => '<li class="' + (ok ? 'ok' : 'no') + '">' + t + '</li>').join('') +
+  '<li>Confirm the initiative names in the roadmap and the decision wording in the RACI before publishing.</li>';
+
+</script>
+</body>
+</html>
