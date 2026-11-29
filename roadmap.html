@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart U.S. | Omnichannel Transformation | Roadmap</title>
+<style>
+  :root { --navy:#1F3864; --tint:#D9E1F2; --ink:#1f2328; --muted:#5b6470; --line:#d0d7de;
+          --crawl:#e8f0fb; --walk:#eaf6ee; --run:#fdf3e4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); line-height:1.45; }
+  header.site { background:var(--navy); color:#fff; padding:18px 32px; }
+  header.site h1 { margin:0; font-size:24px; }
+  nav a { color:#fff; margin-right:18px; text-decoration:none; font-weight:bold; }
+  main { max-width:1200px; margin:0 auto; padding:24px 32px 48px; }
+  h2 { color:var(--navy); border-bottom:2px solid var(--tint); padding-bottom:4px; margin-top:32px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
+  th { background:var(--navy); color:#fff; }
+  td.name { font-weight:bold; background:#f6f8fa; width:22%; }
+  td.crawl.on { background:var(--crawl); } td.walk.on { background:var(--walk); } td.run.on { background:var(--run); }
+  .q { display:block; font-size:12px; color:var(--muted); margin-top:4px; }
+  .deps li { margin-bottom:6px; }
+  .phase { border-left:6px solid var(--line); padding:4px 14px; margin:14px 0; }
+  .phase.crawl { border-color:#7aa7e0; } .phase.walk { border-color:#6cc28a; } .phase.run { border-color:#e9a94b; }
+  .count { font-size:12px; color:var(--muted); }
+  .src { font-size:13px; }
+  #ph-banner { position:sticky; top:0; z-index:9; background:#fff4ce; border-bottom:1px solid #e3c86b; padding:8px 32px; font-size:14px; }
+  #checks { margin-top:32px; border:1px dashed var(--line); border-radius:8px; padding:12px 16px; font-size:14px; }
+  #checks li.ok::marker { content:"\2713  "; color:#1a7f37; }
+  #checks li.no::marker { content:"\2717  "; color:#cf222e; }
+  @media print { #ph-banner, #checks { display:none; } }
+</style>
+</head>
+<body>
+<div id="ph-banner"></div>
+<header class="site">
+  <h1>Walmart U.S. | Omnichannel Transformation</h1>
+  <nav><a href="index.html">About Us</a><a href="roadmap.html">Roadmap</a><a href="raci.html">RACI</a><a href="dashboard.html">QBR Dashboard</a></nav>
+</header>
+
+<main>
+  <!-- OWNER: Member A (Roadmap Sequencer). Edit only the EDIT HERE block below; the page builds itself. -->
+  <h2>Crawl / Walk / Run</h2>
+  <table id="swimlane"><thead><tr><th>Initiative</th><th>Crawl: Foundation</th><th>Walk: Deployment</th><th>Run: Scale</th></tr></thead><tbody></tbody></table>
+
+  <h2>Dependency annotations</h2>
+  <ul class="deps" id="deps"></ul>
+
+  <h2>Phase rationale</h2>
+  <div id="rationale"></div>
+
+  <h2>Gaps in the public record</h2>
+  <ul class="src" id="gaps"></ul>
+
+  <h2>Sources</h2>
+  <ol class="src" id="sources"></ol>
+
+  <div id="checks"><strong>Rubric checks (hidden when printed)</strong><ul id="check-list"></ul></div>
+</main>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+// Use the exact names from the shared initiative list. These names must match raci.html and dashboard.html.
+// phase: "crawl" | "walk" | "run"
+// dependsOn: name of the initiative this one needs (Crawl initiatives leave it "").
+// enables: the specific capability the dependency provides.
+// scope: Crawl = capability it creates; Walk = limited deployment scope; Run = full-scale scope.
+// signal: Walk = measurable readiness-to-run outcome; Run = organizational change required.
+const INITIATIVES = [
+  {"name":"Spark Driver Last-Mile Platform","phase":"crawl","quarters":"Q3 2018 to Q1 2020 | Sources 1, 2",
+   "what":"Crowdsourced drivers provide on-demand delivery from Walmart stores.",
+   "scope":"On-demand delivery capacity from Walmart stores","dependsOn":"","enables":"","signal":"","source":1},
+  {"name":"Automation Test Sites","phase":"crawl","quarters":"2017 to Q2 2022 | Sources 3, 4",
+   "what":"Single-site proofs of the Symbotic and Knapp automation designs.",
+   "scope":"Symbotic tested at Brooksville; Knapp tested at Pedricktown","dependsOn":"","enables":"","signal":"","source":3},
+  {"name":"Express Delivery","phase":"walk","quarters":"Q2 2020 | Sources 5, 15",
+   "what":"Under-two-hour delivery piloted at 100 stores, with a rollout announced for roughly 2,000.",
+   "scope":"100-store pilot and an announced expansion to roughly 2,000 stores","dependsOn":"Spark Driver Last-Mile Platform",
+   "enables":"store-to-door driver capacity that supports a two-hour delivery promise",
+   "signal":"Nearly 3,000 stores offered Express by March 2021","source":5},
+  {"name":"Walmart+ Membership","phase":"walk","quarters":"Q3 2020 | Sources 6, 12",
+   "what":"Paid U.S. membership built around free delivery from stores, fuel savings, and Scan & Go.",
+   "scope":"U.S. launch with three member benefits including delivery","dependsOn":"Spark Driver Last-Mile Platform",
+   "enables":"delivery capacity for unlimited free delivery from stores, a core membership benefit",
+   "signal":"Double-digit fee growth at FY2026 year-end; membership counts unavailable in the reviewed disclosures","source":6},
+  {"name":"Next-Generation Fulfillment Centers","phase":"walk","quarters":"Q2 2022 to 2024 | Sources 4, 13",
+   "what":"Four automated e-commerce fulfillment centers using the Knapp design.",
+   "scope":"Joliet, McCordsville, Lancaster, and Greencastle","dependsOn":"Automation Test Sites",
+   "enables":"the Knapp high-density storage design, proven on the Pedricktown test line before wider deployment",
+   "signal":"Twice the storage capacity and twice the daily order capacity of a traditional fulfillment center","source":4},
+  {"name":"Under-Three-Hour Store-Fulfilled Delivery","phase":"run","quarters":"2023 to FY2026 | Sources 8, 9, 12",
+   "what":"Reach expanded from 93% of U.S. households in April 2025 to 95% by FY2026 year-end.",
+   "scope":"Network-wide store fulfillment","dependsOn":"Express Delivery",
+   "enables":"store picking routines and delivery operations that could be extended across the network",
+   "signal":"Stores operate as fulfillment nodes; the Symbotic agreement includes a conditional commitment to purchase 400 automated pickup and delivery systems","source":8},
+  {"name":"Automated Supply Chain at Scale","phase":"run","quarters":"FY2024 to FY2026 | Sources 3, 7, 9, 12",
+   "what":"Symbotic rollout commitment expanded to all 42 regional distribution centers; about 50% of e-commerce fulfillment-center volume automated at year-end.",
+   "scope":"All 42 regional distribution centers","dependsOn":"Next-Generation Fulfillment Centers",
+   "enables":"an automated fulfillment operating model to replicate across the network",
+   "signal":"New technical warehouse roles; advanced systems and robotics unit transferred to Symbotic","source":7},
+  {"name":"Walmart Connect and VIZIO","phase":"run","quarters":"Q1 2024 to FY2026 | Sources 10, 11, 12, 14",
+   "what":"Retail media expanded into connected TV through VIZIO alongside in-store, on-site, and off-site advertising.",
+   "scope":"In-store, on-site, off-site, and connected-TV advertising","dependsOn":"Walmart+ Membership",
+   "enables":"logged-in member activity as a plausible input to closed-loop retail media (team inference; Walmart describes using first-party shopper data)",
+   "signal":"VIZIO operates separately, with its CEO reporting to Walmart U.S.'s chief growth officer","source":10}
+];
+const RATIONALE = {
+  "crawl": "Two capabilities underpin the later stages. The Spark Driver platform gave stores on-demand delivery capacity. In August 2022 Walmart reported that Spark drivers fulfilled nearly three-quarters of delivery orders. At Brooksville and Pedricktown, Walmart and its partners tested the Symbotic and Knapp designs in separate facilities before committing to a wider rollout. The team treats Spark as the foundation for Express and Walmart+ delivery, and the test sites as the foundation for next-generation fulfillment. The delivery and automation work could proceed in parallel. (Sources 1 to 4)",
+  "walk": "Each Walk initiative applied a Crawl capability in a defined setting. Express Delivery piloted the two-hour service in 100 stores before announcing an expansion. Walmart+ tested whether customers would pay for a bundle centered on free delivery. The next-generation fulfillment center design took the Pedricktown automation work into four sites. Together these deployments gave the team evidence for wider investment: a repeatable fast-delivery service, a paid membership business, and additional fulfillment capacity. (Sources 4 to 6, 12, 13, 15)",
+  "run": "Run extends deployment across the network and calls for changes in how Walmart organizes the work. Store-based fulfillment reached 95% of U.S. households with under-three-hour delivery at FY2026 year-end. Automation introduced new technical warehouse roles and a broader Symbotic rollout. VIZIO extended Walmart Connect's reach into connected TV, and U.S. Connect sales rose 41% in Q4 excluding VIZIO. In the team's sequence, these changes build on operating capabilities demonstrated during Walk. (Sources 3, 7, 9, 11, 12, 14)"
+};
+const SOURCES = [
+  "Walmart, September 5, 2018. Walmart Tests New Last-Mile Grocery Delivery Service. corporate.walmart.com/news/2018/09/05/walmart-tests-new-last-mile-grocery-delivery-service",
+  "Walmart, August 17, 2022. Growing the Spark Driver Platform Now and in the Future. corporate.walmart.com/news/2022/08/17/growing-the-spark-driver-platform-now-and-in-the-future",
+  "Walmart, July 14, 2021; updated May 23, 2022. Chain Reaction: Symbotic Automation Partnership. corporate.walmart.com/news/2021/07/14/chain-reaction-were-partnering-with-symbotic-to-bring-high-tech-automation-to-our-supply-chain",
+  "Walmart, June 3, 2022. A New Era of Fulfillment. corporate.walmart.com/news/2022/06/03/a-new-era-of-fulfillment-introducing-walmarts-next-generation-fulfillment-centers",
+  "Walmart, April 30, 2020. Walmart Introduces Express Delivery. corporate.walmart.com/news/2020/04/30/walmart-introduces-express-delivery",
+  "Walmart, September 1, 2020. Walmart Introduces Walmart+. corporate.walmart.com",
+  "Walmart, April 5, 2023, CFO remarks and supply chain presentation. 2023 Investment Community Meeting, Day 2 transcript. corporate.walmart.com",
+  "Walmart, April 9, 2025. 2025 Investment Community Meeting strategy highlights. corporate.walmart.com",
+  "Symbotic, January 16, 2025, commercial agreement. Walmart Advanced Systems and Robotics acquisition announcement. ir.symbotic.com",
+  "Walmart, January 28, 2021. Walmart Announces Expanded Vision and New Name for Its Media Business. corporate.walmart.com/news/2021/01/28/walmart-announces-expanded-vision-and-new-name-for-its-media-business",
+  "Walmart, December 3, 2024. Walmart Completes Acquisition of VIZIO. corporate.walmart.com/news/2024/12/03/walmart-completes-acquisition-of-vizio",
+  "Walmart, February 19, 2026, slides 11-12. Q4 FY2026 earnings presentation. stock.walmart.com",
+  "Walmart release via Business Wire and Nasdaq, May 17, 2024. Walmart Opens High Tech Fulfillment Center in Greencastle, Pennsylvania.",
+  "Walmart, February 19, 2026, full-year highlights and U.S. segment results. Q4 FY2026 earnings release. stock.walmart.com",
+  "Walmart, March 1, 2021. Walmart Drops $35 Minimum for Express Delivery. corporate.walmart.com/news/2021/03/01/walmart-drops-35-minimum-for-express-delivery"
+];
+const GAPS = [
+  "Walmart+ membership. The roadmap uses disclosed fee growth as a signal. Walmart did not disclose the member count in the reviewed materials. (Source 12)",
+  "Automation coverage. Walmart's 2023 FY2026 goals were approximately 65% of stores serviced by automation and 55% of fulfillment-center volume moving through automated facilities. Year-end disclosures reported approximately 60% of stores receiving some automated freight and 50% of e-commerce fulfillment-center volume automated. The definitions differ, so the gaps are directional. (Sources 7, 12)",
+  "Crawl timing. The roadmap retains Walmart's historical dates. Its Spark rollout and automation test work span longer periods than the assignment's six-to-twelve-month planning example. (Sources 1 to 4)",
+  "Membership and retail media. The membership-to-media dependency is the team's inference. Walmart's disclosures describe first-party shopper data and connected-TV reach. (Sources 10, 11)"
+];
+/* =================== END EDIT HERE =================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const tbody = document.querySelector('#swimlane tbody');
+INITIATIVES.forEach(i => {
+  const cell = p => i.phase === p
+    ? '<td class="' + p + ' on">' + esc(i.what) + '<span class="q">' + esc(i.quarters) + ' | ' + esc(i.scope) + (i.signal ? ' | ' + esc(i.signal) : '') + '</span></td>'
+    : '<td class="' + p + '"></td>';
+  tbody.insertAdjacentHTML('beforeend', '<tr><td class="name">' + esc(i.name) + '</td>' + cell('crawl') + cell('walk') + cell('run') + '</tr>');
+});
+document.getElementById('deps').innerHTML = INITIATIVES.filter(i => i.dependsOn)
+  .map(i => '<li><strong>' + esc(i.dependsOn) + '</strong> → <strong>' + esc(i.name) + '</strong>: enables ' + esc(i.enables) + '</li>').join('');
+const words = s => (s.trim().match(/\S+/g) || []).length;
+const label = { crawl: 'Crawl: Foundation', walk: 'Walk: Deployment', run: 'Run: Scale' };
+document.getElementById('rationale').innerHTML = Object.keys(RATIONALE).map(p =>
+  '<div class="phase ' + p + '"><h3>' + label[p] + '</h3><p>' + esc(RATIONALE[p]) + '</p><span class="count">' + words(RATIONALE[p]) + ' words (75 to 100)</span></div>').join('');
+document.getElementById('gaps').innerHTML = GAPS.map(g => '<li>' + esc(g) + '</li>').join('');
+document.getElementById('sources').innerHTML = SOURCES.map(s => '<li>' + esc(s) + '</li>').join('');
+
+// Rubric checks (placeholder text counts as empty)
+const filled = v => [].concat(v).every(x => String(x).trim() && !/\[[^\]]+\]/.test(String(x)));
+const by = n => INITIATIVES.find(i => i.name === n);
+const inPhase = p => INITIATIVES.filter(i => i.phase === p);
+const names = INITIATIVES.map(i => i.name);
+const checks = [
+  ['6 to 8 initiatives, all named', INITIATIVES.length >= 6 && INITIATIVES.length <= 8 && INITIATIVES.every(i => filled(i.name))],
+  ['Initiative names are unique', new Set(names).size === names.length],
+  ['2 to 3 initiatives in each phase', ['crawl','walk','run'].every(p => inPhase(p).length >= 2 && inPhase(p).length <= 3)],
+  ['No Crawl initiative depends on another Crawl initiative', inPhase('crawl').every(i => !i.dependsOn || (by(i.dependsOn) || {}).phase !== 'crawl')],
+  ['Every Walk initiative names a Crawl dependency', inPhase('walk').every(i => (by(i.dependsOn) || {}).phase === 'crawl')],
+  ['Every Run initiative names a Walk dependency', inPhase('run').every(i => (by(i.dependsOn) || {}).phase === 'walk')],
+  ['Every dependency names the capability it enables', INITIATIVES.filter(i => i.dependsOn).every(i => filled(i.enables))],
+  ['Every Walk has a readiness outcome; every Run names the org change', inPhase('walk').concat(inPhase('run')).every(i => filled(i.signal))],
+  ['Removal test: every Crawl initiative is needed by some Walk initiative', inPhase('crawl').every(c => inPhase('walk').some(w => w.dependsOn === c.name))],
+  ['Each phase rationale is 75 to 100 words', Object.values(RATIONALE).every(r => words(r) >= 75 && words(r) <= 100)],
+  ['Every initiative cites a source', INITIATIVES.every(i => SOURCES[i.source - 1] && filled(SOURCES[i.source - 1]))],
+];
+document.getElementById('check-list').innerHTML = checks.map(([t, ok]) => '<li class="' + (ok ? 'ok' : 'no') + '">' + t + '</li>').join('');
+
+const clone = document.body.cloneNode(true);
+clone.querySelectorAll('#ph-banner,#checks,script,style').forEach(n => n.remove());
+const hits = clone.innerText.match(/\[[^\]\n]{2,}\]/g) || [];
+const b = document.getElementById('ph-banner');
+if (hits.length) b.textContent = hits.length + ' placeholder(s) left on this page. This banner disappears at zero.'; else b.remove();
+</script>
+</body>
+</html>
